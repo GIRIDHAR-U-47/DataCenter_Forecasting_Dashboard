@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 122" fill="none">
+  <defs>
+    <linearGradient id="side" x2="1" y2=".25">
+      <stop stop-color="#7997bf"/><stop offset="1" stop-color="#415e89"/>
+    </linearGradient>
+    <linearGradient id="door" x2=".16" y2="1">
+      <stop stop-color="#304d78"/><stop offset="1" stop-color="#172f53"/>
+    </linearGradient>
+    <linearGradient id="roof" x2=".8" y2="1">
+      <stop stop-color="#d9e9ff"/><stop offset="1" stop-color="#91afd6"/>
+    </linearGradient>
+    <pattern id="mesh" width="2.8" height="2.8" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".55" fill="#2e4665"/>
+    </pattern>
+    <g id="slot">
+      <rect width="27" height="6.8" rx=".7" fill="#172d4e"/>
+      <path d="M1 1h25" stroke="#577395" stroke-width=".6"/>
+      <path stroke="#446282" stroke-width="2.7" stroke-dasharray="1.1 1.2" d="M2 3.8h13"/>
+      <path stroke="#45eee4" stroke-width="1.4" d="M19 3.8h2m1.5 0H25"/>
+    </g>
+    <g id="rack">
+      <path d="m0 13 32 15 29-14L29 0Z" fill="url(#roof)" stroke="#f8fbff" stroke-width=".8"/>
+      <path d="m0 13 32 15v74L0 87Z" fill="url(#side)"/>
+      <path d="m3 18 25 12v67L3 85Z" fill="url(#mesh)" opacity=".82"/>
+      <path d="M0 13l32 15 29-14" stroke="#dceeff" stroke-width=".8"/>
+      <g transform="matrix(1 -.483 0 1 32 28)">
+        <rect width="29" height="74" fill="url(#door)" rx=".8"/>
+        <path d="M1 73V1h27v72Z" stroke="#6986ac" stroke-width=".7"/>
+        <path d="M3 4h12" stroke="#d4e5fb" stroke-width="1.6"/>
+        <path d="M21 4h5" stroke="#5fbdff" stroke-width="1.6"/>
+        <use href="#slot" x="1" y="8"/><use href="#slot" x="1" y="16"/>
+        <use href="#slot" x="1" y="24"/><use href="#slot" x="1" y="32"/>
+        <path d="M4 42h21" stroke="#7798c5" stroke-width="1"/>
+        <use href="#slot" x="1" y="46"/><use href="#slot" x="1" y="54"/>
+        <use href="#slot" x="1" y="62"/>
+      </g>
+    </g>
+  </defs>
+  <g stroke="#b4d0f9" stroke-width=".8">
+    <path d="m3 85 41 19 38-18m-59-4 22 10 18-8M29 77l30-14h30m60 40 33-16 21 10M144 112l39-18 26 12"/>
+    <path d="M26 56h12l14-7 32 15M165 34l21 10 16-8M178 73l24-12"/>
+    <g fill="#95bbee"><circle cx="3" cy="85" r="2"/><circle cx="23" cy="82" r="2"/><circle cx="26" cy="56" r="2"/><circle cx="203" cy="97" r="2"/><circle cx="202" cy="36" r="2"/><circle cx="202" cy="61" r="2"/></g>
+  </g>
+  <path d="M42 90 129 49l59 29-91 42z" fill="#bbd3f6" opacity=".65"/>
+  <g transform="translate(49 4) scale(.87)">
+    <use href="#rack" x="68"/><use href="#rack" x="35" y="16"/><use href="#rack" x="2" y="32"/>
+  </g>
+</svg>

@@ -1,0 +1,145 @@
+{
+  "phase": "4",
+  "target": "total_power",
+  "target_unit": "UNVERIFIED",
+  "data_source_sha256": "55fc9a3d0c2b4bccc6e68e457441b8f5c392a2a018dc0632dd086e6e51b36843",
+  "source_file_sha256": {
+    "02_model_ready_unscaled.csv": "f467ad7a216e4e6d442c7dac499effde299c9216dd469552e9d7b6ab7f9fa5d4",
+    "03_model_ready_scaled.csv": "2526fce15e14117b848252a587f4bda740a3f829441e6f1a151fa548373a62e6",
+    "09_data_schema_and_provenance.json": "768096d6609bdb6e5d73022fcaa50067dad455a63f191270336c5c9590c3c8d2"
+  },
+  "feature_names": [
+    "target_z",
+    "ambient_specific_humidity_reported",
+    "ambient_temperature_reported_c",
+    "pod1_cooler_supply_fan_speed",
+    "pod1_cooler_exhaust_fan_speed",
+    "pod1_cooler_water_use",
+    "pod1_supply_temperature",
+    "pod1_supply_setpoint",
+    "pod1_supply_relative_humidity_fraction",
+    "pod1_supply_dew_point",
+    "pod1_server_chip_temperature",
+    "pod1_server_fan_speed_average",
+    "pod1_server_utilization_fraction",
+    "pod1_exhaust_temperature",
+    "pod1_exhaust_relative_humidity_fraction",
+    "pod1_exhaust_dew_point",
+    "power_lag_1",
+    "power_lag_24",
+    "power_lag_168",
+    "power_roll_mean_3",
+    "power_roll_mean_24",
+    "power_roll_mean_168",
+    "power_roll_std_24",
+    "power_roll_std_168",
+    "power_diff_lag1_vs_lag25",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "dayofyear_sin",
+    "dayofyear_cos",
+    "is_weekend"
+  ],
+  "sensor_names": [
+    "ambient_specific_humidity_reported",
+    "ambient_temperature_reported_c",
+    "pod1_cooler_supply_fan_speed",
+    "pod1_cooler_exhaust_fan_speed",
+    "pod1_cooler_water_use",
+    "pod1_supply_temperature",
+    "pod1_supply_setpoint",
+    "pod1_supply_relative_humidity_fraction",
+    "pod1_supply_dew_point",
+    "pod1_server_chip_temperature",
+    "pod1_server_fan_speed_average",
+    "pod1_server_utilization_fraction",
+    "pod1_exhaust_temperature",
+    "pod1_exhaust_relative_humidity_fraction",
+    "pod1_exhaust_dew_point"
+  ],
+  "derived_names": [
+    "power_lag_1",
+    "power_lag_24",
+    "power_lag_168",
+    "power_roll_mean_3",
+    "power_roll_mean_24",
+    "power_roll_mean_168",
+    "power_roll_std_24",
+    "power_roll_std_168",
+    "power_diff_lag1_vs_lag25"
+  ],
+  "calendar_names": [
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "dayofyear_sin",
+    "dayofyear_cos",
+    "is_weekend"
+  ],
+  "n_features": 32,
+  "lag_feature_train_fit_first_index": 168,
+  "lag_feature_train_fit_last_index_inclusive": 6114,
+  "lag_feature_mean_train": {
+    "power_lag_1": 192.5504889545149,
+    "power_lag_24": 191.93405419749453,
+    "power_lag_168": 187.92708508491677,
+    "power_roll_mean_3": 192.52081756908242,
+    "power_roll_mean_24": 192.22754251092988,
+    "power_roll_mean_168": 190.20805879608918,
+    "power_roll_std_24": 11.03478386502502,
+    "power_roll_std_168": 22.79903657431135,
+    "power_diff_lag1_vs_lag25": 0.6459743357995628
+  },
+  "lag_feature_std_train": {
+    "power_lag_1": 71.54715620550623,
+    "power_lag_24": 71.96693878067063,
+    "power_lag_168": 74.64323130026884,
+    "power_roll_mean_3": 71.08051174075534,
+    "power_roll_mean_24": 69.31991559425934,
+    "power_roll_mean_168": 67.41445259428949,
+    "power_roll_std_24": 14.998990917061997,
+    "power_roll_std_168": 17.203852131344178,
+    "power_diff_lag1_vs_lag25": 37.60984555561174
+  },
+  "lag_feature_std_reset_to_one": [],
+  "phase2_target_mean_train": 188.95038838920686,
+  "phase2_target_std_train": 73.87323390198613,
+  "lookback_hours": 168,
+  "max_lag_hours": 168,
+  "earliest_valid_origin_global_index": 336,
+  "forecast_definition": "Past input [k-168,k); future target [k,k+H). H is forecast length. Lead h is array position h-1.",
+  "split_bounds_exclusive": {
+    "train": [
+      0,
+      6115
+    ],
+    "validation": [
+      6115,
+      7425
+    ],
+    "test": [
+      7425,
+      8736
+    ]
+  },
+  "horizons": [
+    1,
+    6,
+    12,
+    24,
+    48,
+    168
+  ],
+  "timestamp_timezone": "unknown in source",
+  "missing_past_features": "First 168 hours have undefined lag features. They may appear in CSV but never enter any valid encoder.",
+  "model_inputs_excluded": [
+    "current/future sensor measurements",
+    "quality flags",
+    "future target"
+  ],
+  "validation_test_history": "Can include previously observed rows from earlier chronological partitions; future labels remain wholly within their own split.",
+  "common_origin_definition": "For comparability, each of six models at H=1..168 can be evaluated on origins with 168 future target hours inside the split."
+}

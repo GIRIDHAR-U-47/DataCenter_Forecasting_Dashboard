@@ -1,0 +1,33 @@
+feature,group,source,availability,scaling,leakage_rule
+target_z,historical_target,PUE: total_power,observation_at_t,Phase 2 fitted target scaler,Observed only when t < forecast origin
+ambient_specific_humidity_reported,historical_sensor,H: R.Humidity; matches Humidity POD1 Ambient SH (unit unverified),observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+ambient_temperature_reported_c,historical_sensor,H: R.Temp oC,observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+pod1_cooler_supply_fan_speed,historical_sensor,H: Pod 1 Cooler S. Fan spd,observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+pod1_cooler_exhaust_fan_speed,historical_sensor,H: Pod 1 Cooler E. Fan Spd,observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+pod1_cooler_water_use,historical_sensor,H: Pod 1 Cooler Water Use,observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+pod1_supply_temperature,historical_sensor,H: Pod 1 Supply Temp,observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+pod1_supply_setpoint,historical_sensor,H: Pod 1 Supply Setpoint,observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+pod1_supply_relative_humidity_fraction,historical_sensor,H: Pod 1 Supply R. Humidity,observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+pod1_supply_dew_point,historical_sensor,H: Pod 1 Supply Dew Point,observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+pod1_server_chip_temperature,historical_sensor,H: Pod 1 Server Chip Temp,observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+pod1_server_fan_speed_average,historical_sensor,H: Pod 1 Server Fan Speed Avg,observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+pod1_server_utilization_fraction,historical_sensor,H: Pod 1 Server Utilization,observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+pod1_exhaust_temperature,historical_sensor,H: Pod 1 Exhaust Temp,observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+pod1_exhaust_relative_humidity_fraction,historical_sensor,H: Pod 1 Exhaust R. Humidity,observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+pod1_exhaust_dew_point,historical_sensor,H: Pod 1 Exhaust Dew Point,observation_at_t,Phase 2 fitted sensor scaler,Sensor observed only in encoder history
+power_lag_1,causal_target_history,total_power historical,target_values_strictly_before_t,Phase 4 training-only mean/std,Uses only y[t-1] and earlier
+power_lag_24,causal_target_history,total_power historical,target_values_strictly_before_t,Phase 4 training-only mean/std,Uses only y[t-1] and earlier
+power_lag_168,causal_target_history,total_power historical,target_values_strictly_before_t,Phase 4 training-only mean/std,Uses only y[t-1] and earlier
+power_roll_mean_3,causal_target_history,total_power historical,target_values_strictly_before_t,Phase 4 training-only mean/std,Uses only y[t-1] and earlier
+power_roll_mean_24,causal_target_history,total_power historical,target_values_strictly_before_t,Phase 4 training-only mean/std,Uses only y[t-1] and earlier
+power_roll_mean_168,causal_target_history,total_power historical,target_values_strictly_before_t,Phase 4 training-only mean/std,Uses only y[t-1] and earlier
+power_roll_std_24,causal_target_history,total_power historical,target_values_strictly_before_t,Phase 4 training-only mean/std,Uses only y[t-1] and earlier
+power_roll_std_168,causal_target_history,total_power historical,target_values_strictly_before_t,Phase 4 training-only mean/std,Uses only y[t-1] and earlier
+power_diff_lag1_vs_lag25,causal_target_history,total_power historical,target_values_strictly_before_t,Phase 4 training-only mean/std,Uses only y[t-1] and earlier
+hour_sin,deterministic_calendar,timestamp,known_before_forecast,None: bounded cyclical/indicator,Available in past encoder and future decoder
+hour_cos,deterministic_calendar,timestamp,known_before_forecast,None: bounded cyclical/indicator,Available in past encoder and future decoder
+weekday_sin,deterministic_calendar,timestamp,known_before_forecast,None: bounded cyclical/indicator,Available in past encoder and future decoder
+weekday_cos,deterministic_calendar,timestamp,known_before_forecast,None: bounded cyclical/indicator,Available in past encoder and future decoder
+dayofyear_sin,deterministic_calendar,timestamp,known_before_forecast,None: bounded cyclical/indicator,Available in past encoder and future decoder
+dayofyear_cos,deterministic_calendar,timestamp,known_before_forecast,None: bounded cyclical/indicator,Available in past encoder and future decoder
+is_weekend,deterministic_calendar,timestamp,known_before_forecast,None: bounded cyclical/indicator,Available in past encoder and future decoder

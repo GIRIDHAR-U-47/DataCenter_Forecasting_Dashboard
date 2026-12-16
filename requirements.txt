@@ -1,0 +1,9 @@
+# Compatible with the research training implementation. Pin to known major versions before production.
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+pydantic>=2,<3
+pandas>=2,<3
+numpy>=1.26,<3
+torch>=2.2,<3
+xgboost>=2,<4
+scikit-learn>=1.4,<2

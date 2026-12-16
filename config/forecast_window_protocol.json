@@ -1,0 +1,60 @@
+{
+  "phase": "4",
+  "source_workbook_sha256": "55fc9a3d0c2b4bccc6e68e457441b8f5c392a2a018dc0632dd086e6e51b36843",
+  "hourly_rows": 8736,
+  "target": "total_power",
+  "target_unit": "UNVERIFIED",
+  "sensor_features": 15,
+  "historical_target_channels": 1,
+  "derived_target_features": 9,
+  "calendar_features": 7,
+  "total_encoder_features": 32,
+  "future_known_calendar_features": 7,
+  "warmup_hours_for_derived_features": 168,
+  "lookback_hours": 168,
+  "earliest_forecast_origin_global_index": 336,
+  "chronological_splits": {
+    "train": [
+      0,
+      6115
+    ],
+    "validation": [
+      6115,
+      7425
+    ],
+    "test": [
+      7425,
+      8736
+    ]
+  },
+  "horizons": [
+    1,
+    6,
+    12,
+    24,
+    48,
+    168
+  ],
+  "tests": {
+    "input_source_files_agree": true,
+    "original_target_preserved": true,
+    "hourly_grid_unique": true,
+    "phase2_scalers_training_only_verified_against_manifest": true,
+    "lag_roll_features_use_strict_past_values": true,
+    "no_undefined_lags_enter_encoders": true,
+    "all_six_horizons_have_samples": true,
+    "no_nan_or_inf_in_eligible_feature_matrix": true,
+    "no_nan_or_inf_in_future_calendar": true,
+    "future_target_perturbation_does_not_change_encoder": true,
+    "future_target_perturbation_does_not_change_train_derived_scaler": true,
+    "future_covariates_are_calendar_only": true,
+    "test_labels_never_appear_in_train_or_validation_targets": true,
+    "common_origins_equal_across_six_horizons": true,
+    "quality_flags_excluded_from_model_inputs": true,
+    "phase4_scaler_stats_fitted_on_training_only": true
+  },
+  "total_feature_cells_eligible": 274176,
+  "eligible_nonfinite_feature_cells": 0,
+  "recommended_benchmark_mode": "common",
+  "warning": "No model training or forecast accuracy metrics are produced in Phase 4."
+}

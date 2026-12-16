@@ -1,0 +1,517 @@
+{
+  "target": "total_power",
+  "unit": "unverified_source_unit",
+  "source_workbook_sha256": "55fc9a3d0c2b4bccc6e68e457441b8f5c392a2a018dc0632dd086e6e51b36843",
+  "lookback_hours": 168,
+  "raw_history_required_hours": 336,
+  "forecast_hours": 168,
+  "horizons": [
+    1,
+    6,
+    12,
+    24,
+    48,
+    168
+  ],
+  "recommended_validation_selected_168h": "XGBoost",
+  "validation_selected_hybrid": "GA",
+  "models": {
+    "RNN": {
+      "type": "pytorch",
+      "weights": "models/RNN.weights.pt",
+      "source": "Phase5_Research/checkpoints/RNN_seed2026.pt",
+      "source_sha256": "47d169cddd0ba3e6e6dd2b39880d362bd433ed0ff2beac49b5dc14b5870f3563",
+      "architecture": {
+        "family": "baseline_neural",
+        "kind": "RNN",
+        "hidden": 24,
+        "dropout": 0.1
+      },
+      "metrics_168h": {
+        "validation": {
+          "MAE": 16.31282883,
+          "RMSE": 19.76474471,
+          "R2": -0.1882354574,
+          "WAPE_pct": 7.100833905,
+          "sMAPE_pct": 6.961495669
+        },
+        "test": {
+          "MAE": 30.47567142,
+          "RMSE": 56.97221642,
+          "R2": -0.2886213997,
+          "WAPE_pct": 14.70989621,
+          "sMAPE_pct": 18.04086272
+        }
+      }
+    },
+    "LSTM": {
+      "type": "pytorch",
+      "weights": "models/LSTM.weights.pt",
+      "source": "Phase5_Research/checkpoints/LSTM_seed2026.pt",
+      "source_sha256": "a91556a526cf1b6e71cae763ea23c39a6dcbd4d38e9b6fa4218086c449374098",
+      "architecture": {
+        "family": "baseline_neural",
+        "kind": "LSTM",
+        "hidden": 24,
+        "dropout": 0.1
+      },
+      "metrics_168h": {
+        "validation": {
+          "MAE": 13.86419203,
+          "RMSE": 20.30936185,
+          "R2": -0.2546212659,
+          "WAPE_pct": 6.03496339,
+          "sMAPE_pct": 5.900113209
+        },
+        "test": {
+          "MAE": 25.23711168,
+          "RMSE": 53.70906963,
+          "R2": -0.1452343543,
+          "WAPE_pct": 12.18136554,
+          "sMAPE_pct": 16.09071584
+        }
+      }
+    },
+    "GRU": {
+      "type": "pytorch",
+      "weights": "models/GRU.weights.pt",
+      "source": "Phase5_Research/checkpoints/GRU_seed2026.pt",
+      "source_sha256": "a732e3caa65d56e235b0f87b0043e26e13388ee5089697d087e02a07c8f93659",
+      "architecture": {
+        "family": "baseline_neural",
+        "kind": "GRU",
+        "hidden": 24,
+        "dropout": 0.1
+      },
+      "metrics_168h": {
+        "validation": {
+          "MAE": 14.6030206,
+          "RMSE": 19.25836479,
+          "R2": -0.1281293728,
+          "WAPE_pct": 6.356569105,
+          "sMAPE_pct": 6.228115258
+        },
+        "test": {
+          "MAE": 27.52595384,
+          "RMSE": 54.92305107,
+          "R2": -0.1975907105,
+          "WAPE_pct": 13.28613629,
+          "sMAPE_pct": 16.92176599
+        }
+      }
+    },
+    "BiLSTM": {
+      "type": "pytorch",
+      "weights": "models/BiLSTM.weights.pt",
+      "source": "Phase5_Research/checkpoints/BiLSTM_seed2026.pt",
+      "source_sha256": "5da32c5b2db99b5454f8fd71bd20f183832265259c6b9bc6376f604b3daed42c",
+      "architecture": {
+        "family": "baseline_neural",
+        "kind": "BiLSTM",
+        "hidden": 24,
+        "dropout": 0.1
+      },
+      "metrics_168h": {
+        "validation": {
+          "MAE": 14.01709527,
+          "RMSE": 19.53822553,
+          "R2": -0.1611553462,
+          "WAPE_pct": 6.101520854,
+          "sMAPE_pct": 5.962697463
+        },
+        "test": {
+          "MAE": 27.3434384,
+          "RMSE": 55.4291172,
+          "R2": -0.2197618107,
+          "WAPE_pct": 13.19804035,
+          "sMAPE_pct": 16.80778539
+        }
+      }
+    },
+    "TCN": {
+      "type": "pytorch",
+      "weights": "models/TCN.weights.pt",
+      "source": "Phase5_Research/checkpoints/TCN_seed2026.pt",
+      "source_sha256": "96c7f41808afa45fa34e51f0b68aeed3f32b8c381608da75125d581c228db284",
+      "architecture": {
+        "family": "baseline_neural",
+        "kind": "TCN",
+        "hidden": 24,
+        "dropout": 0.1
+      },
+      "metrics_168h": {
+        "validation": {
+          "MAE": 15.24068241,
+          "RMSE": 20.56112355,
+          "R2": -0.2859194785,
+          "WAPE_pct": 6.634137801,
+          "sMAPE_pct": 6.506912566
+        },
+        "test": {
+          "MAE": 34.02083981,
+          "RMSE": 59.91756041,
+          "R2": -0.4253035054,
+          "WAPE_pct": 16.42106636,
+          "sMAPE_pct": 19.24728793
+        }
+      }
+    },
+    "Transformer": {
+      "type": "pytorch",
+      "weights": "models/Transformer.weights.pt",
+      "source": "Phase5_Research/checkpoints/Transformer_seed2026.pt",
+      "source_sha256": "343f1eb0988c6a1ee5621582135d26531ef68c104f3405d9f3cc87d395f4d0c1",
+      "architecture": {
+        "family": "baseline_neural",
+        "kind": "Transformer",
+        "hidden": 24,
+        "dropout": 0.1
+      },
+      "metrics_168h": {
+        "validation": {
+          "MAE": 12.34734876,
+          "RMSE": 18.49223565,
+          "R2": -0.04015707599,
+          "WAPE_pct": 5.37469458,
+          "sMAPE_pct": 5.252185443
+        },
+        "test": {
+          "MAE": 26.45524462,
+          "RMSE": 51.25526836,
+          "R2": -0.04298036349,
+          "WAPE_pct": 12.76932992,
+          "sMAPE_pct": 16.74826782
+        }
+      }
+    },
+    "HybridUnoptimized": {
+      "type": "pytorch",
+      "weights": "models/HybridUnoptimized.weights.pt",
+      "source": "Phase6_Research/checkpoints/TCNBiLSTMAttention_seed2026.pt",
+      "source_sha256": "00573bce3728a4aff03ef7076b1acd3abe1d6f207898e72a19190c4a506bdc53",
+      "architecture": {
+        "family": "hybrid",
+        "model_config": {
+          "tcn_channels": 24,
+          "lstm_hidden": 24,
+          "attention_dim": 24,
+          "dropout": 0.1
+        }
+      },
+      "metrics_168h": {
+        "validation": {
+          "MAE": 14.05106207,
+          "RMSE": 18.84903649,
+          "R2": -0.08068319924,
+          "WAPE_pct": 6.116306313,
+          "sMAPE_pct": 5.979033693
+        },
+        "test": {
+          "MAE": 33.81239536,
+          "RMSE": 60.07321838,
+          "R2": -0.4327186285,
+          "WAPE_pct": 16.32045508,
+          "sMAPE_pct": 19.32052802
+        }
+      }
+    },
+    "PSO": {
+      "type": "pytorch",
+      "weights": "models/PSO.weights.pt",
+      "source": "Phase7_Research/checkpoints/PSO_best.pt",
+      "source_sha256": "ddea7f6a6c02fa6502484e3ce2550c34995ee69f1f5e615b4e5e02ea3a541fa5",
+      "architecture": {
+        "family": "hybrid",
+        "model_config": {
+          "tcn_channels": 24,
+          "lstm_hidden": 32,
+          "attention_dim": 8,
+          "dropout": 0.0275
+        }
+      },
+      "metrics_168h": {
+        "validation": {
+          "MAE": 15.5240426,
+          "RMSE": 20.17082315,
+          "R2": -0.2375630465,
+          "WAPE_pct": 6.757482052,
+          "sMAPE_pct": 6.670573206
+        },
+        "test": {
+          "MAE": 30.55124481,
+          "RMSE": 56.72694198,
+          "R2": -0.2775498439,
+          "WAPE_pct": 14.74637373,
+          "sMAPE_pct": 18.03937527
+        }
+      }
+    },
+    "GWO": {
+      "type": "pytorch",
+      "weights": "models/GWO.weights.pt",
+      "source": "Phase7_Research/checkpoints/GWO_best.pt",
+      "source_sha256": "70cb72a1531d24e3e19c97062a49d0e697a8ecc96866bfd3ed350100338d12cf",
+      "architecture": {
+        "family": "hybrid",
+        "model_config": {
+          "tcn_channels": 24,
+          "lstm_hidden": 24,
+          "attention_dim": 16,
+          "dropout": 0.1498
+        }
+      },
+      "metrics_168h": {
+        "validation": {
+          "MAE": 13.77706115,
+          "RMSE": 17.99296596,
+          "R2": 0.01525086893,
+          "WAPE_pct": 5.99703607,
+          "sMAPE_pct": 5.899797178
+        },
+        "test": {
+          "MAE": 29.92827807,
+          "RMSE": 58.12645928,
+          "R2": -0.3413646185,
+          "WAPE_pct": 14.44568221,
+          "sMAPE_pct": 17.73666206
+        }
+      }
+    },
+    "DE": {
+      "type": "pytorch",
+      "weights": "models/DE.weights.pt",
+      "source": "Phase7_Research/checkpoints/DE_best.pt",
+      "source_sha256": "ff89dc1c48d6ee19c0886eeff9245749863057b1ea10342c825d7fe6eb5212e6",
+      "architecture": {
+        "family": "hybrid",
+        "model_config": {
+          "tcn_channels": 16,
+          "lstm_hidden": 32,
+          "attention_dim": 16,
+          "dropout": 0.1956
+        }
+      },
+      "metrics_168h": {
+        "validation": {
+          "MAE": 14.06781678,
+          "RMSE": 19.62405393,
+          "R2": -0.1713793049,
+          "WAPE_pct": 6.123599492,
+          "sMAPE_pct": 5.974768976
+        },
+        "test": {
+          "MAE": 26.59979575,
+          "RMSE": 53.81418667,
+          "R2": -0.1497215459,
+          "WAPE_pct": 12.83910138,
+          "sMAPE_pct": 16.71366455
+        }
+      }
+    },
+    "GA": {
+      "type": "pytorch",
+      "weights": "models/GA.weights.pt",
+      "source": "Phase7_Research/checkpoints/GA_best.pt",
+      "source_sha256": "f1b5253680f326e100c5af486bd8e2273e23ce22f1c847b6cd7b7358b254ee8b",
+      "architecture": {
+        "family": "hybrid",
+        "model_config": {
+          "tcn_channels": 24,
+          "lstm_hidden": 32,
+          "attention_dim": 16,
+          "dropout": 0.1115
+        }
+      },
+      "metrics_168h": {
+        "validation": {
+          "MAE": 13.16529448,
+          "RMSE": 19.50595565,
+          "R2": -0.1573229208,
+          "WAPE_pct": 5.730739309,
+          "sMAPE_pct": 5.638945286
+        },
+        "test": {
+          "MAE": 26.71655297,
+          "RMSE": 52.93991575,
+          "R2": -0.1126680052,
+          "WAPE_pct": 12.89545736,
+          "sMAPE_pct": 16.8009738
+        }
+      }
+    },
+    "HHO_variant": {
+      "type": "pytorch",
+      "weights": "models/HHO_variant.weights.pt",
+      "source": "Phase7_Research/checkpoints/HHO_best.pt",
+      "source_sha256": "31625c99ad06185e9d4099100debea64d530448ac69619d6a87c966d0ca3e125",
+      "architecture": {
+        "family": "hybrid",
+        "model_config": {
+          "tcn_channels": 24,
+          "lstm_hidden": 32,
+          "attention_dim": 16,
+          "dropout": 0.1115
+        }
+      },
+      "metrics_168h": {
+        "validation": {
+          "MAE": 13.16529448,
+          "RMSE": 19.50595565,
+          "R2": -0.1573229208,
+          "WAPE_pct": 5.730739309,
+          "sMAPE_pct": 5.638945286
+        },
+        "test": {
+          "MAE": 26.71655297,
+          "RMSE": 52.93991575,
+          "R2": -0.1126680052,
+          "WAPE_pct": 12.89545736,
+          "sMAPE_pct": 16.8009738
+        }
+      }
+    },
+    "NoTCN": {
+      "type": "pytorch",
+      "weights": "models/NoTCN.weights.pt",
+      "source": "Phase10_Research/checkpoints/no_tcn_best.pt",
+      "source_sha256": "fd706d3719f3a96bb0eb4b311d9f0035a500d93bc6acccdd30a240af5684850e",
+      "architecture": {
+        "family": "ablation",
+        "variant": "no_tcn",
+        "model_config": {
+          "tcn_channels": 24,
+          "lstm_hidden": 32,
+          "attention_dim": 16,
+          "dropout": 0.1115
+        }
+      },
+      "metrics_168h": {}
+    },
+    "NoBiLSTM": {
+      "type": "pytorch",
+      "weights": "models/NoBiLSTM.weights.pt",
+      "source": "Phase10_Research/checkpoints/no_bilstm_best.pt",
+      "source_sha256": "c9b31459eb8a401de0fc667c88a0ee58daf0d97a9089979ce17f2b5aef1a4f7f",
+      "architecture": {
+        "family": "ablation",
+        "variant": "no_bilstm",
+        "model_config": {
+          "tcn_channels": 24,
+          "lstm_hidden": 32,
+          "attention_dim": 16,
+          "dropout": 0.1115
+        }
+      },
+      "metrics_168h": {}
+    },
+    "NoAttention": {
+      "type": "pytorch",
+      "weights": "models/NoAttention.weights.pt",
+      "source": "Phase10_Research/checkpoints/no_attention_best.pt",
+      "source_sha256": "9f15e140d90fb201deca5b49714b985dbb676912a5564e49a10e6833abe74022",
+      "architecture": {
+        "family": "ablation",
+        "variant": "no_attention",
+        "model_config": {
+          "tcn_channels": 24,
+          "lstm_hidden": 32,
+          "attention_dim": 16,
+          "dropout": 0.1115
+        }
+      },
+      "metrics_168h": {}
+    },
+    "NoSensors": {
+      "type": "pytorch",
+      "weights": "models/NoSensors.weights.pt",
+      "source": "Phase10_Research/checkpoints/no_sensors_best.pt",
+      "source_sha256": "641f4797e56de35fc7aa958398ea341257ae569ae8ac595d8b79e8273a8ba1eb",
+      "architecture": {
+        "family": "ablation",
+        "variant": "no_sensors",
+        "model_config": {
+          "tcn_channels": 24,
+          "lstm_hidden": 32,
+          "attention_dim": 16,
+          "dropout": 0.1115
+        }
+      },
+      "metrics_168h": {}
+    },
+    "GA_seed2027": {
+      "type": "pytorch",
+      "weights": "models/GA_seed2027.weights.pt",
+      "source": "Phase10_Research/checkpoints/full_seed2027_best.pt",
+      "source_sha256": "0d58641d4d28afb3db0a81eaeade4aa21b3981294d5410c1475420d253a66725",
+      "architecture": {
+        "family": "hybrid",
+        "variant": "full_seed2027",
+        "model_config": {
+          "tcn_channels": 24,
+          "lstm_hidden": 32,
+          "attention_dim": 16,
+          "dropout": 0.1115
+        }
+      },
+      "metrics_168h": {}
+    },
+    "GA_seed2028": {
+      "type": "pytorch",
+      "weights": "models/GA_seed2028.weights.pt",
+      "source": "Phase10_Research/checkpoints/full_seed2028_best.pt",
+      "source_sha256": "49efe90f442f66339cb941512daa606308abd1ba40cd1ac5da1595d26867b9b8",
+      "architecture": {
+        "family": "hybrid",
+        "variant": "full_seed2028",
+        "model_config": {
+          "tcn_channels": 24,
+          "lstm_hidden": 32,
+          "attention_dim": 16,
+          "dropout": 0.1115
+        }
+      },
+      "metrics_168h": {}
+    },
+    "XGBoost": {
+      "type": "xgboost",
+      "weights": "models/XGBoost.json",
+      "source": "Phase5_Research/checkpoints/XGBoost_seed2026.json",
+      "source_sha256": "8afac3918ca207a483a1ed4a9db0b8c55c17aa9481d80cf543075e067a480d9d",
+      "architecture": {
+        "family": "xgboost",
+        "n_features": 46,
+        "forecast_method": "lead_conditioned_direct"
+      },
+      "metrics_168h": {
+        "validation": {
+          "MAE": 11.87156679,
+          "RMSE": 17.29373846,
+          "R2": 0.0903006951,
+          "WAPE_pct": 5.167590784,
+          "sMAPE_pct": 5.08501068
+        },
+        "test": {
+          "MAE": 24.75188986,
+          "RMSE": 47.57325785,
+          "R2": 0.1014859038,
+          "WAPE_pct": 11.94716027,
+          "sMAPE_pct": 15.98388394
+        }
+      }
+    },
+    "Persistence": {
+      "type": "naive",
+      "architecture": {
+        "family": "last_observed_value"
+      },
+      "metrics_168h": {}
+    },
+    "SeasonalNaive": {
+      "type": "naive",
+      "architecture": {
+        "family": "repeat_previous_week"
+      },
+      "metrics_168h": {}
+    }
+  }
+}

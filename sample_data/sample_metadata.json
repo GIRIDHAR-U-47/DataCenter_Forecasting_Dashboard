@@ -1,0 +1,7 @@
+{
+  "forecast_origin_global_index": 7640,
+  "origin_timestamp": "2020-01-17 08:00:00",
+  "history_start": "2020-01-03 08:00:00",
+  "history_end": "2020-01-17 07:00:00",
+  "note": "Historical demonstration input, NOT a live data stream. Model extrapolates beyond the last input timestamp."
+}

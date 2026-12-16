@@ -1,0 +1,13 @@
+horizon_hours,evaluation,validation_selected_model,validation_MAE,its_heldout_test_MAE,retrospective_test_min_model_NOT_FOR_SELECTION,retrospective_test_min_MAE
+1,cumulative,Persistence,1.94324147,2.704763986,Persistence,2.704763986
+1,exact_lead,Persistence,1.94324147,2.704763986,Persistence,2.704763986
+6,cumulative,Persistence,4.084846165,6.147308421,Persistence,6.147308421
+6,exact_lead,Persistence,5.416666667,8.318618881,Persistence,8.318618881
+12,cumulative,Persistence,5.125619714,7.611769741,Persistence,7.611769741
+12,exact_lead,Persistence,6.184273841,9.081730769,Persistence,9.081730769
+24,cumulative,Persistence,6.357980643,9.687477236,Persistence,9.687477236
+24,exact_lead,Persistence,7.897856518,12.54993444,Persistence,12.54993444
+48,cumulative,Persistence,7.858547955,12.52069903,Persistence,12.52069903
+48,exact_lead,Persistence,10.76192038,17.79217657,Persistence,17.79217657
+168,cumulative,XGBoost,11.87156679,24.75188986,XGBoost,24.75188986
+168,exact_lead,XGBoost,11.27663924,37.17607362,XGBoost,37.17607362

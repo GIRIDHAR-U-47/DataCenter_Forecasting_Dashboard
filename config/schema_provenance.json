@@ -1,0 +1,138 @@
+{
+  "source_workbook": "Dataset (1).xlsx",
+  "sha256": "55fc9a3d0c2b4bccc6e68e457441b8f5c392a2a018dc0632dd086e6e51b36843",
+  "row_count": 8736,
+  "timestamp_timezone": "Unspecified in source; timestamps are timezone-naive and have NOT been localized",
+  "timestamp_normalization": "Nearest hour; all original offsets <= 0.5 seconds and no rounded collisions",
+  "forecast_definition": "At forecasting origin k, use historical rows [k-lookback, k) and predict target timestamps [k,k+H); never include same-time or future exogenous variables",
+  "target": "total_power",
+  "target_unit": "UNVERIFIED",
+  "feature_names": [
+    "ambient_specific_humidity_reported",
+    "ambient_temperature_reported_c",
+    "pod1_cooler_supply_fan_speed",
+    "pod1_cooler_exhaust_fan_speed",
+    "pod1_cooler_water_use",
+    "pod1_supply_temperature",
+    "pod1_supply_setpoint",
+    "pod1_supply_relative_humidity_fraction",
+    "pod1_supply_dew_point",
+    "pod1_server_chip_temperature",
+    "pod1_server_fan_speed_average",
+    "pod1_server_utilization_fraction",
+    "pod1_exhaust_temperature",
+    "pod1_exhaust_relative_humidity_fraction",
+    "pod1_exhaust_dew_point"
+  ],
+  "source_columns": {
+    "ambient_specific_humidity_reported": {
+      "sheet": "H",
+      "zero_based_column": 13,
+      "label": "H: R.Humidity; matches Humidity POD1 Ambient SH (unit unverified)"
+    },
+    "ambient_temperature_reported_c": {
+      "sheet": "H",
+      "zero_based_column": 14,
+      "label": "H: R.Temp oC"
+    },
+    "pod1_cooler_supply_fan_speed": {
+      "sheet": "H",
+      "zero_based_column": 31,
+      "label": "H: Pod 1 Cooler S. Fan spd"
+    },
+    "pod1_cooler_exhaust_fan_speed": {
+      "sheet": "H",
+      "zero_based_column": 32,
+      "label": "H: Pod 1 Cooler E. Fan Spd"
+    },
+    "pod1_cooler_water_use": {
+      "sheet": "H",
+      "zero_based_column": 34,
+      "label": "H: Pod 1 Cooler Water Use"
+    },
+    "pod1_supply_temperature": {
+      "sheet": "H",
+      "zero_based_column": 35,
+      "label": "H: Pod 1 Supply Temp"
+    },
+    "pod1_supply_setpoint": {
+      "sheet": "H",
+      "zero_based_column": 36,
+      "label": "H: Pod 1 Supply Setpoint"
+    },
+    "pod1_supply_relative_humidity_fraction": {
+      "sheet": "H",
+      "zero_based_column": 37,
+      "label": "H: Pod 1 Supply R. Humidity"
+    },
+    "pod1_supply_dew_point": {
+      "sheet": "H",
+      "zero_based_column": 38,
+      "label": "H: Pod 1 Supply Dew Point"
+    },
+    "pod1_server_chip_temperature": {
+      "sheet": "H",
+      "zero_based_column": 39,
+      "label": "H: Pod 1 Server Chip Temp"
+    },
+    "pod1_server_fan_speed_average": {
+      "sheet": "H",
+      "zero_based_column": 40,
+      "label": "H: Pod 1 Server Fan Speed Avg"
+    },
+    "pod1_server_utilization_fraction": {
+      "sheet": "H",
+      "zero_based_column": 44,
+      "label": "H: Pod 1 Server Utilization"
+    },
+    "pod1_exhaust_temperature": {
+      "sheet": "H",
+      "zero_based_column": 45,
+      "label": "H: Pod 1 Exhaust Temp"
+    },
+    "pod1_exhaust_relative_humidity_fraction": {
+      "sheet": "H",
+      "zero_based_column": 46,
+      "label": "H: Pod 1 Exhaust R. Humidity"
+    },
+    "pod1_exhaust_dew_point": {
+      "sheet": "H",
+      "zero_based_column": 47,
+      "label": "H: Pod 1 Exhaust Dew Point"
+    }
+  },
+  "split_bounds_exclusive": {
+    "train": [
+      0,
+      6115
+    ],
+    "validation": [
+      6115,
+      7425
+    ],
+    "test": [
+      7425,
+      8736
+    ]
+  },
+  "lookback_hours": 168,
+  "horizons_hours": [
+    1,
+    6,
+    12,
+    24,
+    48,
+    168
+  ],
+  "unused_hourly_sheets": {
+    "Humidity POD1": "redundant measurements audited; no duplicate covariates added"
+  },
+  "exclusions": [
+    "All H electricity meter features (target reconstruction / redundancy)",
+    "Pod 3 sensors that start later and have ~16% missingness, including sentinel-like values",
+    "Ambient dew-point channel H index 15 excluded: reported values exceed reported ambient air temperature by >2 C on many timestamps; verify semantics",
+    "Derived current-time PUE and total_IT/facilities power (excluded as same-time model covariates)",
+    "D/W/Transpose aggregates (hourly target would create mixed frequency / future aggregation leakage)",
+    "Quality flags, source future output times, and split labels (metadata only)"
+  ]
+}

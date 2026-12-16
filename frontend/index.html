@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f37">
+  <title>PowerScope · Data center power forecast</title>
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <script type="module" src="/static/dashboard.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame bar">
+      <a class="brand" href="#forecast"><img width="35" height="38" src="/static/mark.svg" alt="">PowerScope</a>
+      <nav aria-label="Dashboard">
+        <a href="#forecast" aria-current="page"><i data-icon="grid"></i>Overview</a>
+        <a href="#models"><i data-icon="layers"></i>Models <span id="model-count"></span></a>
+        <a href="#sensors"><i data-icon="activity"></i>Sensors</a>
+        <a href="#research"><i data-icon="book"></i>Research</a>
+      </nav>
+      <div class="utilities">
+        <span class="source-status">Historical data</span>
+        <button class="guide-btn" data-guide><i data-icon="help"></i>Units guide</button>
+      </div>
+    </div>
+  </header>
+  <main class="frame">
+    <div id="loading" role="status"><span class="spinner"></span>Running the forecast models…</div>
+    <noscript>Enable JavaScript to use the forecasting dashboard.</noscript>
+    <div hidden id="workspace">
+      <div class="page-head">
+        <div>
+          <h1 id="page-heading">Data center power forecast</h1>
+          <div class="context" id="context"></div>
+        </div>
+        <div class="actions">
+          <button class="button" id="upload-btn"><i data-icon="upload"></i>Import CSV</button>
+          <button class="button primary" id="export-btn"><i data-icon="download"></i>Export forecast</button>
+        </div>
+      </div>
+      <div id="notice" role="status" hidden></div>
+
+      <section id="forecast" aria-label="Forecast overview" hidden>
+        <div class="kpis" id="kpis" aria-live="polite"></div>
+        <div class="overview-grid">
+          <article class="card demand">
+            <div class="row demand-head">
+              <h2>Power demand</h2>
+              <div class="controls">
+                <label class="button select-model"><i data-icon="layers"></i>
+                  <span id="model-label"></span><i data-icon="chevron"></i>
+                  <select id="primary-model" aria-label="Primary forecast model"></select>
+                </label>
+                <button class="button" id="compare-btn"><i data-icon="compare"></i><span>Compare</span></button>
+              </div>
+            </div>
+            <div class="row plot-options">
+              <div class="legend" id="main-legend"></div>
+              <div class="segments" role="group" aria-label="Forecast horizon" id="horizon-select"></div>
+            </div>
+            <div class="chart" id="main-chart" tabindex="0" role="group" aria-label="Hourly power chart. Use the left and right arrow keys to explore readings."></div>
+            <div class="row chart-foot">
+              <label>History <select id="history-window" aria-label="History shown on chart">
+                <option value="0">Hide</option><option value="24" selected>24 hours</option>
+                <option value="72">3 days</option><option value="168">7 days</option>
+              </select></label>
+              <button data-guide><i data-icon="info"></i>Power in source units</button>
+            </div>
+          </article>
+
+          <article class="card snapshot">
+            <div class="snapshot-head">
+              <div><h2>Pod 1 sensors</h2><p>Latest readings</p></div>
+              <img alt="" src="/static/racks.svg">
+            </div>
+            <div id="readings"></div>
+            <a class="text-link see-all" href="#sensors">View all 15 sensors<i data-icon="arrow"></i></a>
+          </article>
+        </div>
+        <article class="card leads">
+          <div class="row">
+            <h2>Forecast by horizon</h2>
+            <button class="text-link" id="hourly-btn"><i data-icon="table"></i>Hourly table</button>
+          </div>
+          <div id="lead-strip"></div>
+        </article>
+        <article class="card table-card" id="overlay-table" hidden></article>
+      </section>
+
+      <section id="models" aria-label="Model comparison" hidden>
+        <article class="card table-card">
+          <div class="row">
+            <h2>All model forecasts</h2>
+            <div class="controls">
+              <select id="model-family" aria-label="Filter by model family"></select>
+              <select id="model-horizon" aria-label="Model comparison horizon"></select>
+            </div>
+          </div>
+          <p id="model-note"></p>
+          <div class="table-scroll" id="all-models"></div>
+        </article>
+      </section>
+
+      <section id="sensors" aria-label="Power and sensor readings" hidden>
+        <article class="card sensor-detail">
+          <div class="row">
+            <div><h2 id="sensor-name"></h2><p id="sensor-description"></p></div>
+            <div id="sensor-stats"></div>
+          </div>
+          <div class="chart" id="sensor-chart" tabindex="0" role="group" aria-label="Sensor history. Use the left and right arrow keys to explore readings."></div>
+        </article>
+        <article class="card table-card">
+          <div class="row">
+            <h2>Readings over the last 7 days</h2>
+            <select id="sensor-group" aria-label="Filter readings"></select>
+          </div>
+          <p>Choose a row to inspect the hourly readings above. A dash indicates missing data.</p>
+          <div class="table-scroll" id="sensor-list"></div>
+        </article>
+      </section>
+
+      <section id="research" aria-label="Study results" hidden>
+        <article class="card study">
+          <h2>Explainable Metaheuristic-Optimized Deep Temporal Learning for Multi-Horizon Data Center Power Forecasting</h2>
+          <p>The genetic algorithm (GA) tuned a hybrid network that detects short patterns (TCN), reads history in both directions (BiLSTM) and weights important time steps (attention). Only calendar information is known ahead of time.</p>
+          <p>These results come from the 2019–2020 study. Use validation error to choose a model. The test set measures how it performed on separate data.</p>
+        </article>
+        <article class="card table-card">
+          <div class="row">
+            <h2>What influenced the GA hybrid?</h2>
+            <div class="controls">
+              <select id="fi-split" aria-label="Feature importance data"><option value="test">Test</option><option value="validation">Validation</option></select>
+              <select id="fi-horizon" aria-label="Feature importance horizon"></select>
+            </div>
+          </div>
+          <p>The study replaced one input’s history at a time. A larger increase in mean absolute error (MAE) suggests the model relied more on that input. Negative values mean the error fell. These results describe the study as a whole.</p>
+          <div id="drivers"></div>
+          <button id="show-drivers" class="text-link"></button>
+        </article>
+        <article class="card table-card">
+          <div class="row">
+            <h2>Forecast accuracy</h2>
+            <div class="controls">
+              <select id="bench-split" aria-label="Accuracy data"><option value="validation">Validation</option><option value="test">Test</option></select>
+              <select id="bench-eval" aria-label="Evaluation method"><option value="cumulative">All hours</option><option value="exact_lead">Final hour only</option></select>
+              <select id="bench-horizon" aria-label="Accuracy horizon"></select>
+            </div>
+          </div>
+          <p id="selection-note"></p>
+          <div id="benchmark" class="table-scroll"></div>
+        </article>
+        <div id="research-tables"></div>
+      </section>
+
+      <footer>
+        <a href="#research"><i data-icon="book"></i>Explainable Metaheuristic-Optimized Deep Temporal Learning for Multi-Horizon Data Center Power Forecasting</a>
+        <span>Research use · No live meters</span>
+      </footer>
+    </div>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="row modal-head">
+      <h2 id="modal-title"></h2>
+      <button id="close" aria-label="Close"><i data-icon="close"></i></button>
+    </div>
+    <div id="modal-body"></div>
+  </dialog>
+</body>
+</html>
