@@ -1,3 +1,4 @@
+![Project Screenshot](docs/Dashboard-preview.png)
 # Dashboard deployment package — Data center power forecasting
 
 This package contains the **existing trained model artifacts**, not newly trained models. It also includes saved training-only scalers, the exact research feature logic, a working local FastAPI forecast endpoint, an interactive proof-of-concept dashboard, and a sample of 336 recorded historical measurements.
